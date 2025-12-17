@@ -21,4 +21,11 @@ defmodule BlogWeb.FallbackController do
     |> put_view(html: BlogWeb.ErrorHTML, json: BlogWeb.ErrorJSON)
     |> render(:"404")
   end
+
+  def call(conn, {:error, :unauthorized}) do
+    conn
+    |> put_status(:unauthorized)
+    |> put_view(html: BlogWeb.ErrorHTML, json: BlogWeb.ErrorJSON)
+    |> render(:"401")
+  end
 end
