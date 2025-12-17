@@ -24,6 +24,11 @@ config :blog,
   ecto_repos: [Blog.Repo],
   generators: [timestamp_type: :utc_datetime]
 
+config :blog,
+       Blog.Repo,
+       migration_primary_key: [name: :id, type: :binary_id],
+       migration_foreign_key: [type: :binary_id]
+
 # Configures the endpoint
 config :blog, BlogWeb.Endpoint,
   url: [host: "localhost"],

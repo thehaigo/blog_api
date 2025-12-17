@@ -3,6 +3,9 @@ defmodule Blog.Accounts.UserToken do
   import Ecto.Query
   alias Blog.Accounts.UserToken
 
+  @primary_key {:id, Ecto.ULID, autogenerate: true}
+  @foreign_key_type Ecto.ULID
+
   @hash_algorithm :sha256
   @rand_size 32
 
