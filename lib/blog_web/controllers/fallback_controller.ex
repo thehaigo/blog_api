@@ -28,4 +28,11 @@ defmodule BlogWeb.FallbackController do
     |> put_view(html: BlogWeb.ErrorHTML, json: BlogWeb.ErrorJSON)
     |> render(:"401")
   end
+
+  def call(conn, {:error, reason}) do
+    conn
+    |> put_status(:internal_server_error)
+    |> put_view(html: BlogWeb.ErrorHTML, json: BlogWeb.ErrorJSON)
+    |> render(:error, %{detail: reason})
+  end
 end
