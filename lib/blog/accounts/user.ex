@@ -26,6 +26,12 @@ defmodule Blog.Accounts.User do
       uniqueness of the email, useful when displaying live validations.
       Defaults to `true`.
   """
+  def guest_changeset(user, attrs) do
+    user
+    |> cast(attrs, [:id])
+    |> validate_format(:id, ~r/^[0-9A-HJKMNP-TV-Z]{26}$/)
+  end
+
   def email_changeset(user, attrs, opts \\ []) do
     user
     |> cast(attrs, [:email])

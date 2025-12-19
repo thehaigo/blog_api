@@ -80,6 +80,15 @@ defmodule Blog.Accounts do
     |> Repo.insert()
   end
 
+  @doc """
+  Register a guest user
+  """
+  def register_guest_user(attrs) do
+    %User{}
+    |> User.guest_changeset(attrs)
+    |> Repo.insert()
+  end
+
   ## Settings
 
   @doc """
