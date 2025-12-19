@@ -5,7 +5,7 @@ defmodule Blog.Repo.Migrations.CreateUsersAuthTables do
     execute "CREATE EXTENSION IF NOT EXISTS citext", ""
 
     create table(:users) do
-      add :email, :citext, null: false
+      add :email, :citext
       add :hashed_password, :string
       add :confirmed_at, :utc_datetime
 
