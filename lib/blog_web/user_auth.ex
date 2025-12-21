@@ -279,6 +279,23 @@ defmodule BlogWeb.UserAuth do
     end
   end
 
+  def require_verify_header(conn, _opts) do
+    with ["Bearer " <> token] <- get_req_header(conn, "authorization"),
+         {:ok, token} <- Base.url_decode64(token),
+         {%Accounts.User{} = user, token_inserted_at} <- Accounts.get_user_by_session_token(token) do
+      conn
+      |> assign(:current_scope, Scope.for_user(user))
+      |> assign(:token_inserted_at, token_inserted_at)
+    else
+      _error ->
+        conn
+        |> put_status(:unauthorized)
+        |> put_view(BlogWeb.ErrorJSON)
+        |> render(:"401")
+        |> halt()
+    end
+  end
+
   defp maybe_store_return_to(%{method: "GET"} = conn) do
     put_session(conn, :user_return_to, current_path(conn))
   end
