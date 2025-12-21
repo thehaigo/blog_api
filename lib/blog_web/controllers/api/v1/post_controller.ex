@@ -15,7 +15,7 @@ defmodule BlogWeb.Api.V1.PostController do
     with {:ok, %Post{} = post} <- Posts.create_post(conn.assigns.current_scope, post_params) do
       conn
       |> put_status(:created)
-      |> put_resp_header("location", ~p"/api/api/v1/posts/#{post}")
+      |> put_resp_header("location", ~p"/api/v1/posts/#{post}")
       |> render(:show, post: post)
     end
   end

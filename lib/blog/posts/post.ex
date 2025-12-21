@@ -2,9 +2,12 @@ defmodule Blog.Posts.Post do
   use Ecto.Schema
   import Ecto.Changeset
 
+  @primary_key {:id, Ecto.ULID, autogenerate: true}
+  @foreign_key_type Ecto.ULID
+
   schema "posts" do
     field :text, :string
-    field :user_id, :id
+    belongs_to :user, Blog.Accounts.User
 
     timestamps(type: :utc_datetime)
   end

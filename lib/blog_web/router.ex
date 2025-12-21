@@ -23,10 +23,18 @@ defmodule BlogWeb.Router do
     get "/", PageController, :home
   end
 
-  # Other scopes may use custom stacks.
-  # scope "/api", BlogWeb do
-  #   pipe_through :api
-  # end
+  scope "/api/v1", BlogWeb.Api.V1 do
+    pipe_through :api
+
+    post "/users/register", UserController, :register
+  end
+
+  scope "/api/v1", BlogWeb.Api.V1 do
+    pipe_through [:api, :require_verify_header]
+
+    get "/users/status", UserController, :status
+    resources "/posts", PostController, except: [:new, :edit]
+  end
 
   # Enable LiveDashboard and Swoosh mailbox preview in development
   if Application.compile_env(:blog, :dev_routes) do
