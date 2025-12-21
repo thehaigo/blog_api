@@ -15,6 +15,12 @@ defmodule BlogWeb.Api.V1.UserController do
     end
   end
 
+  def status(conn, _params) do
+    user = conn.assigns.current_scope.user
+    inserted_at = conn.assigns.token_inserted_at
+    render(conn, :status, %{user: user, inserted_at: inserted_at})
+  end
+
   defp gen_token(user) do
     user
     |> Accounts.generate_user_session_token()
