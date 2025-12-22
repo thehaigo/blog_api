@@ -33,6 +33,9 @@ defmodule BlogWeb.Router do
     pipe_through [:api, :require_verify_header]
 
     get "/users/status", UserController, :status
+    post "/refresh_token", UserController, :refresh_token
+    post "/logout", UserController, :logout
+
     resources "/posts", PostController, except: [:new, :edit]
   end
 

@@ -21,6 +21,20 @@ defmodule BlogWeb.Api.V1.UserController do
     render(conn, :status, %{user: user, inserted_at: inserted_at})
   end
 
+  def refresh_token(conn, _) do
+    user = conn.assigns.current_scope.user
+    render(conn, :token, %{id: user.id, token: gen_token(user)})
+  end
+
+  def logout(conn, %{"token" => token}) do
+    token = Base.url_decode64!(token)
+
+    case Accounts.delete_user_session_token(token) do
+      :ok -> send_resp(conn, 200, "OK")
+      _ -> send_resp(conn, 400, "Bad Request")
+    end
+  end
+
   defp gen_token(user) do
     user
     |> Accounts.generate_user_session_token()
