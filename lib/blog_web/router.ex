@@ -36,6 +36,7 @@ defmodule BlogWeb.Router do
     post "/refresh_token", UserController, :refresh_token
     post "/logout", UserController, :logout
     post "/terminate", UserController, :terminate
+    post "/upload/:id", StorageController, :upload
 
     resources "/posts", PostController, except: [:new, :edit]
   end

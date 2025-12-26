@@ -7,6 +7,7 @@ defmodule Blog.Posts do
   alias Blog.Repo
 
   alias Blog.Posts.Post
+  alias Blog.Posts.Image
   alias Blog.Accounts.Scope
 
   @doc """
@@ -41,7 +42,9 @@ defmodule Blog.Posts do
 
   """
   def list_posts(%Scope{} = scope) do
-    Repo.all_by(Post, user_id: scope.user.id)
+    Post
+    |> preload(:images)
+    |> Repo.all_by(user_id: scope.user.id)
   end
 
   @doc """
@@ -59,7 +62,9 @@ defmodule Blog.Posts do
 
   """
   def get_post!(%Scope{} = scope, id) do
-    Repo.get_by!(Post, id: id, user_id: scope.user.id)
+    Post
+    |> preload(:images)
+    |> Repo.get_by!(id: id, user_id: scope.user.id)
   end
 
   @doc """
@@ -80,7 +85,7 @@ defmodule Blog.Posts do
            |> Post.changeset(attrs, scope)
            |> Repo.insert() do
       broadcast_post(scope, {:created, post})
-      {:ok, post}
+      {:ok, Map.put(post, :images, [])}
     end
   end
 
@@ -104,7 +109,7 @@ defmodule Blog.Posts do
            |> Post.changeset(attrs, scope)
            |> Repo.update() do
       broadcast_post(scope, {:updated, post})
-      {:ok, post}
+      {:ok, Map.put(post, :images, [])}
     end
   end
 
@@ -143,5 +148,14 @@ defmodule Blog.Posts do
     true = post.user_id == scope.user.id
 
     Post.changeset(post, attrs, scope)
+  end
+
+  def create_image(%Scope{} = scope, attrs) do
+    with {:ok, image = %Image{}} <-
+           %Image{}
+           |> Image.changeset(attrs, scope)
+           |> Repo.insert() do
+      {:ok, image}
+    end
   end
 end
