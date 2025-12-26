@@ -8,6 +8,7 @@ defmodule Blog.Posts.Post do
   schema "posts" do
     field :text, :string
     belongs_to :user, Blog.Accounts.User
+    has_many :images, Blog.Posts.Image
 
     timestamps(type: :utc_datetime)
   end
