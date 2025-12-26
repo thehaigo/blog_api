@@ -290,6 +290,10 @@ defmodule Blog.Accounts do
     :ok
   end
 
+  def terminate_user(user) do
+    Repo.delete(user)
+  end
+
   ## Token helper
 
   defp update_user_and_delete_all_tokens(changeset) do

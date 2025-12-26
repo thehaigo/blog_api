@@ -12,6 +12,9 @@ defmodule Blog.Accounts.User do
     field :confirmed_at, :utc_datetime
     field :authenticated_at, :utc_datetime, virtual: true
 
+    has_many :posts, Blog.Posts.Post, on_delete: :delete_all
+    has_many :tokens, Blog.Accounts.UserToken, on_delete: :delete_all
+
     timestamps(type: :utc_datetime)
   end
 

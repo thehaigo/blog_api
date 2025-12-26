@@ -35,6 +35,18 @@ defmodule BlogWeb.Api.V1.UserController do
     end
   end
 
+  def terminate(conn, _) do
+    user = conn.assigns.current_scope.user
+
+    case Accounts.terminate_user(user) do
+      {:ok, _user} ->
+        send_resp(conn, 200, "OK")
+
+      _ ->
+        send_resp(conn, 400, "Bad Request")
+    end
+  end
+
   defp gen_token(user) do
     user
     |> Accounts.generate_user_session_token()
